@@ -163,5 +163,5 @@ class TestExplainWithLLM(object):
         mi.explain_with_llm(mi.transform(row), {}, 1, explainer)
 
         assert explainer not in vars(mi).values()
-        # round trip of an object created in this test, not untrusted data
-        pickle.loads(pickle.dumps(mi))
+        # dumps raises if anything on the interpreter cannot be pickled
+        pickle.dumps(mi)

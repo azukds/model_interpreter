@@ -86,7 +86,9 @@ class MyExplainer:
         return my_llm_client(prompt)  # any LLM client or service
 
 
-contribution_list = model_interpreter.transform(single_row, return_type="name_value_dicts")
+contribution_list = model_interpreter.transform(
+    single_row, return_type="name_value_dicts"
+)
 
 explanation = model_interpreter.explain_with_llm(
     contribution_list,
